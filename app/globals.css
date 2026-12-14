@@ -1,0 +1,78 @@
+/* 全体のスタイル。スマホ(小さい画面)を基準にしています */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, "Hiragino Sans", "Yu Gothic", sans-serif;
+  color: #263238;
+}
+
+/* 背景色は page.tsx から天気に合わせて入る */
+.page {
+  min-height: 100vh;
+  padding: 24px 16px 48px;
+  transition: background 0.5s;
+}
+
+.container {
+  max-width: 560px; /* PCでも広がりすぎない */
+  margin: 0 auto;
+}
+
+.title { color: #fff; text-align: center; margin: 8px 0 24px; }
+
+/* 白いカード・角丸・広めの余白 */
+.card {
+  background: #fff;
+  border-radius: 24px;
+  padding: 28px 24px;
+  margin-bottom: 20px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+}
+
+.row { display: flex; gap: 8px; margin-bottom: 12px; }
+
+.input {
+  flex: 1;
+  width: 100%;
+  font-size: 16px; /* 16px未満だとiPhoneで拡大されてしまう */
+  padding: 12px 14px;
+  border: 1px solid #cfd8dc;
+  border-radius: 12px;
+}
+
+.btn {
+  font-size: 16px;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 12px;
+  background: #0288d1;
+  color: #fff;
+  cursor: pointer;
+}
+.btn.sub { width: 100%; background: #eceff1; color: #263238; margin-bottom: 16px; }
+.btn:disabled { opacity: 0.5; cursor: default; }
+
+.label { display: block; font-size: 14px; color: #607d8b; }
+.label .input { margin-top: 6px; }
+
+.message { text-align: center; color: #fff; font-size: 18px; }
+.error { background: #fff; color: #c62828; border-radius: 16px; padding: 16px; }
+
+.city { margin: 0; font-size: 22px; }
+.date { margin: 4px 0 16px; color: #607d8b; }
+
+.list { list-style: none; margin: 0; padding: 0; }
+.item {
+  display: grid;
+  grid-template-columns: 48px 48px 1fr 48px 52px;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 0;
+  border-bottom: 1px solid #eceff1;
+}
+.time { font-weight: bold; }
+.desc { font-size: 14px; }
+.temp { font-size: 18px; font-weight: bold; text-align: right; }
+.sub-info { font-size: 12px; line-height: 1.5; }
+.note { font-size: 12px; color: #90a4ae; margin: 12px 0 0; }

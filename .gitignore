@@ -1,0 +1,10 @@
+# 依存パッケージ
+node_modules
+# Next.js のビルド結果
+.next
+next-env.d.ts
+*.tsbuildinfo
+# APIキーを書くファイル(絶対にGitに入れない!)
+.env.local
+.env*.local
+.DS_Store

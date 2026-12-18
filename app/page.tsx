@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { addDays, formatJa, todayJst } from "@/lib/date";
 import { getBackground } from "@/lib/weatherTheme";
+import { judgeUmbrella, umbrellaMessage } from "@/lib/umbrella";
 
 // /api/weather から返ってくる1件分(3時間ごと)のデータの形
 type Item = {
@@ -88,6 +89,11 @@ export default function Home() {
     <main className="page" style={{ background }}>
       <div className="container">
         <h1 className="title">天気予報</h1>
+
+        {/* 傘アラート: 予報を取得できたときだけ、検索・カレンダーより上に1行出す */}
+        {!loading && items.length > 0 && (
+          <p className="umbrella">{umbrellaMessage(judgeUmbrella(items))}</p>
+        )}
 
         {/* 検索カード */}
         <section className="card">

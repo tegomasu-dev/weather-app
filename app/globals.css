@@ -92,3 +92,18 @@ body {
 .umbrella + .umbrella {
   margin-top: 8px;
 }
+
+/* お気に入りの都市 */
+.favorites { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: -4px 0 16px; }
+.fav-chip {
+  min-height: 40px; max-width: 100%; padding: 0 14px; border-radius: 999px;
+  border: 1px solid #ffb300; background: #fff8e1; color: #5d4037;
+  font-size: 15px; cursor: pointer;
+}
+.fav-chip:disabled { opacity: 0.5; cursor: default; }
+.fav-toggle {
+  min-height: 40px; padding: 0 14px; border-radius: 999px; margin: 4px 0 8px;
+  border: 1px solid #ffb300; background: #fff8e1; color: #5d4037;
+  font-size: 15px; cursor: pointer;
+}
+.fav-message { color: #c62828; font-size: 14px; margin: 0 0 8px; }

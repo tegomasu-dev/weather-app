@@ -87,3 +87,8 @@ body {
   font-weight: bold;
   text-align: center;
 }
+
+/* 服装アドバイス: 傘アラートの直下に並べるので、上に少し間をあける */
+.umbrella + .umbrella {
+  margin-top: 8px;
+}

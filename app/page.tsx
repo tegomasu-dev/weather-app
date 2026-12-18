@@ -4,6 +4,7 @@ import { useState } from "react";
 import { addDays, formatJa, todayJst } from "@/lib/date";
 import { getBackground } from "@/lib/weatherTheme";
 import { judgeUmbrella, umbrellaMessage } from "@/lib/umbrella";
+import { judgeClothing } from "@/lib/clothing";
 
 // /api/weather から返ってくる1件分(3時間ごと)のデータの形
 type Item = {
@@ -84,6 +85,8 @@ export default function Home() {
   const mainItem =
     dayItems.find((i) => i.time >= "12:00") ?? dayItems[0];
   const background = getBackground(mainItem?.main);
+  // 服装アドバイスは、カレンダーの選択に関係なく「今日」の予報で決める
+  const clothing = judgeClothing(items);
 
   return (
     <main className="page" style={{ background }}>
@@ -93,6 +96,19 @@ export default function Home() {
         {/* 傘アラート: 予報を取得できたときだけ、検索・カレンダーより上に1行出す */}
         {!loading && items.length > 0 && (
           <p className="umbrella">{umbrellaMessage(judgeUmbrella(items))}</p>
+        )}
+
+        {/* 服装アドバイス: 傘アラートの直下。今日の予報がないときは出さない */}
+        {!loading && clothing && (
+          <p className="umbrella">
+            👕 {clothing.message}(最高{clothing.maxTemp}℃ / 最低{clothing.minTemp}℃)
+            {clothing.extra && (
+              <>
+                <br />
+                {clothing.extra}
+              </>
+            )}
+          </p>
         )}
 
         {/* 検索カード */}

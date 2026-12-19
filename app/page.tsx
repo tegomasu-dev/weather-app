@@ -174,7 +174,7 @@ export default function Home() {
             <input
               className="input"
               type="text"
-              placeholder="都市名(例: Tokyo、大阪ならOsaka)"
+              placeholder="都市名(例: 仙台、Tokyo)"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
             />

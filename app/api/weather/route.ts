@@ -4,8 +4,35 @@
 
 import { NextRequest, NextResponse } from "next/server";
 import { toJstDate, toJstTime } from "@/lib/date";
+import { hasJapanese, lookupJapaneseCity } from "@/lib/ja-cities";
 
 export const dynamic = "force-dynamic"; // 毎回最新の天気を取る
+
+// 表にない日本語の都市名を、緯度・経度に変換する(失敗したら null)
+async function geocodeJapanese(name: string, apiKey: string) {
+  for (const q of [`${name},JP`, name]) {
+    try {
+      const u = new URL("https://api.openweathermap.org/geo/1.0/direct");
+      u.searchParams.set("q", q);
+      u.searchParams.set("limit", "1");
+      u.searchParams.set("appid", apiKey);
+      const r = await fetch(u, { cache: "no-store" });
+      if (!r.ok) continue;
+      const list = await r.json();
+      if (!Array.isArray(list)) continue;
+      // 日本語名が入力と合うものだけ採用(違う場所を返さないため)
+      const base = name.replace(/[都道府県市]$/, "");
+      const hit = list.find((p: any) => {
+        const ja = p.local_names?.ja;
+        return typeof ja === "string" && base !== "" && ja.startsWith(base);
+      });
+      if (hit) return { lat: hit.lat, lon: hit.lon };
+    } catch {
+      // 次の候補へ
+    }
+  }
+  return null;
+}
 
 export async function GET(req: NextRequest) {
   // 環境変数からAPIキーを読む(NEXT_PUBLIC_ なし = サーバー専用)
@@ -32,7 +59,26 @@ export async function GET(req: NextRequest) {
     if (city.length > 100) {
       return NextResponse.json({ error: "都市名が長すぎます。" }, { status: 400 });
     }
-    url.searchParams.set("q", city);
+    let query = city;
+    if (hasJapanese(city)) {
+      // 日本語 → 英語に変換。表にない都市は、無料の「地名検索」で探す
+      const known = lookupJapaneseCity(city);
+      if (known) {
+        query = known;
+      } else {
+        const place = await geocodeJapanese(city, apiKey);
+        if (!place) {
+          return NextResponse.json(
+            { error: "その都市が見つかりませんでした。別の書き方(例: 東京、とうきょう、Tokyo)で試してみてください。" },
+            { status: 404 }
+          );
+        }
+        url.searchParams.set("lat", String(place.lat));
+        url.searchParams.set("lon", String(place.lon));
+        query = "";
+      }
+    }
+    if (query) url.searchParams.set("q", query);
   } else if (lat && lon && !isNaN(Number(lat)) && !isNaN(Number(lon))) {
     url.searchParams.set("lat", lat);
     url.searchParams.set("lon", lon);
